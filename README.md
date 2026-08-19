@@ -4,21 +4,31 @@ Ginecología y Obstetricia en Carúpano, estado Sucre.
 Publicada en <https://samf2022.github.io/dra-maria-montano/>.
 
 `index.html` es un bundle autocontenido: fuentes, foto e iconos van embebidos, así que
-la página no hace ni una petición externa al cargar. No hay build ni dependencias.
+la página no hace ni una petición externa al cargar (salvo el favicon, ver Pendiente
+técnico). No hay build ni dependencias.
+
+Versión actual: **v2** (rediseño, desplegada 2026-08-19). Ya trae foto real de la
+doctora en el hero.
 
 ## Antes de promocionarla
 
-- [ ] **Número de WhatsApp** — sin él, los CTA caen al perfil de Instagram como red de
-      seguridad (y avisan por consola). Se configura en un solo sitio: `NUMERO_WHATSAPP`
-      dentro de la clase del componente, formato `58` + celular sin el 0 inicial.
-- [ ] Horario real (hoy usa `Lun–Vie 8:00am–4:00pm` por defecto)
-- [ ] Precios (`PRECIOS` + `mostrarPrecios`)
-- [ ] Foto del consultorio
-- [ ] Testimonios reales y autorizados (`TESTIMONIOS` + `mostrarTestimonios`); la sección
-      no se renderiza mientras esté vacía
-- [ ] Años de ejercicio (`anosExperiencia`) y teléfono para el JSON-LD
-- [ ] Al comprar dominio propio: descomentar `canonical`, `og:url` y `og:image` en **los
-      dos** `<head>` (el exterior es el único que leen los scrapers de WhatsApp)
+- [ ] **Número de WhatsApp** — el CTA (`this.props.whatsapp`) sigue con el default
+      `+58XXXXXXXXXX`, así que todos los enlaces caen a `wa.me/58` sin destinatario real.
+- [ ] **Testimonios** — a diferencia de v1, la sección de testimonios SÍ se renderiza en
+      producción pero con placeholders sin reemplazar: `[[Testimonio 1 — sustituir:
+      ...]]`, `[[María G.]]`, etc. Reemplazar el contenido o volver a ocultar la sección
+      hasta tener testimonios reales y autorizados — ahora mismo es texto de relleno
+      visible al público.
+- [ ] Precios reales (el copy dice "Consulta el precio por WhatsApp" en las tarjetas de
+      servicio, sin cifras)
+- [ ] Horario real y teléfono para el JSON-LD
+- [ ] Al comprar dominio propio: descomentar `canonical`, `og:url` y `og:image` si siguen
+      comentados en **los dos** `<head>` (el exterior es el único que leen los scrapers
+      de WhatsApp)
+
+## Pendiente técnico
+
+- [ ] `/favicon.ico` da 404 en consola (ruido menor, no bloquea nada)
 
 ## Cómo editar
 
