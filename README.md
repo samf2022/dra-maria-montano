@@ -12,8 +12,9 @@ doctora en el hero.
 
 ## Antes de promocionarla
 
-- [ ] **Número de WhatsApp** — el CTA (`this.props.whatsapp`) sigue con el default
-      `+58XXXXXXXXXX`, así que todos los enlaces caen a `wa.me/58` sin destinatario real.
+- [x] **Número de WhatsApp** — configurado en el `default` de la prop `whatsapp`
+      (`data-props` del `<script type="text/x-dc">`) y en el fallback de `wa()`:
+      `584121835192`. Los 10 CTA verificados en producción.
 - [ ] **Testimonios** — a diferencia de v1, la sección de testimonios SÍ se renderiza en
       producción pero con placeholders sin reemplazar: `[[Testimonio 1 — sustituir:
       ...]]`, `[[María G.]]`, etc. Reemplazar el contenido o volver a ocultar la sección
